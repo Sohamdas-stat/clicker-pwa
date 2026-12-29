@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s), main=$('main'), dialog=$('dialog'), body=$('section');
-const colors={blue:'#193f91',green:'#14583f',purple:'#59308b',rose:'#912f50',amber:'#84500f',slate:'#35465d'};
+const colors={blue:'#a3c6ff',green:'#93dcc2',purple:'#c7b4fa',rose:'#f5b1bd',amber:'#ffd18c',slate:'#bacadf'};
 const pad=x=>String(x).padStart(2,'0');
 const day=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const today=()=>day(new Date());
@@ -55,8 +55,10 @@ function commit(fn){
 }
 function add(){
  if(commit(data=>{
- const id=data.next++;
- data.cards.push({id,name:'Counter '+id,value:'0',color:'blue',advanced:false,step:'5',days:{},edits:[]});
+ const used=new Set(data.cards.map(c=>c.name.trim().toLowerCase()));
+ let n=1;
+ while(used.has('counter '+n))n++;
+ data.cards.push({id:data.next++,name:'Counter '+n,value:'0',color:'blue',advanced:false,step:'5',days:{},edits:[]});
  }))main.lastElementChild.scrollIntoView({block:'nearest'});
 }
 function show(title,...items){
@@ -111,10 +113,16 @@ function menu(c,edit){
  form.onsubmit=e=>{e.preventDefault();if(input.value.trim())edit(x=>x.name=input.value.trim())};
  show('Rename counter',form);input.focus();input.select();
  }),
- button('Change color',()=>show('Change color',...Object.entries(colors).map(([name,color])=>{
- const b=button(name[0].toUpperCase()+name.slice(1),()=>edit(x=>x.color=name));
- const swatch=el('span','','swatch');swatch.style.background=color;b.prepend(swatch);return b;
- }))),
+ button('Change color',()=>{
+ const palette=el('div',null,'palette');
+ for(const [name,color] of Object.entries(colors)){
+ const b=button('',()=>edit(x=>x.color=name),'swatch',name[0].toUpperCase()+name.slice(1));
+ b.style.background=color;
+ b.setAttribute('aria-pressed',String(c.color===name));
+ palette.append(b);
+ }
+ show('Change color',palette);
+ }),
  button('Delete counter',()=>show('Delete counter?',el('p',c.name),button('Delete',()=>commit(d=>d.cards=d.cards.filter(x=>x.id!==c.id)),'danger'),button('Cancel',()=>dialog.close())),'danger'));
 }
 function render(){
