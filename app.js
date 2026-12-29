@@ -238,7 +238,7 @@ $('#options').onclick=()=>{
   button('Import counters',()=>{dialog.close();$('#backup').click()}),
   button('Export backup',exportFile)
  ];
- show('Clicker',...items,el('h3','Version 1.1.0'),el('p','Saved on this device. Export a backup before clearing website data or removing Clicker.'));
+ show('Clicker',...items,el('h3','Version 1.1.1'),el('p','Saved on this device. Export a backup before clearing website data or removing Clicker.'));
 };
 $('#close').onclick=()=>dialog.close();
 $('#add').onclick=add;

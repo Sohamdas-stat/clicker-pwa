@@ -1,5 +1,5 @@
-const cacheName='clicker-pwa-1.1.0-3';
-const files=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+const cacheName='clicker-pwa-1.1.1-1';
+const files=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./arrow-180.png','./arrow-192.png','./arrow-512.png'];
 self.addEventListener('install',event=>event.waitUntil(
  caches.open(cacheName).then(cache=>cache.addAll(files.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())
 ));
