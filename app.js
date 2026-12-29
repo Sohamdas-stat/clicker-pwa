@@ -1,6 +1,11 @@
 'use strict';
 const $=s=>document.querySelector(s), main=$('main'), dialog=$('dialog'), body=$('section');
-const colors={blue:'#a3c6ff',green:'#93dcc2',purple:'#c7b4fa',rose:'#f5b1bd',amber:'#ffd18c',slate:'#bacadf'};
+const colors={
+ teal:'#007971',green:'#227346',ocean:'#076489',
+ blue:'#3459c9',indigo:'#4338a4',purple:'#783fa9',
+ plum:'#973972',rose:'#bc3255',brick:'#ad4034',
+ amber:'#995508',slate:'#485e76',navy:'#1e3558'
+};
 const pad=x=>String(x).padStart(2,'0');
 const day=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const today=()=>day(new Date());
