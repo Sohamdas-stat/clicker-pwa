@@ -235,7 +235,7 @@ $('#backup').onchange=async e=>{
 };
 $('#options').onclick=()=>show('Clicker',button('Import counters',()=>{dialog.close();$('#backup').click()}),button('Export backup',exportFile),
  button('Install on iPhone',()=>show('Install on iPhone',el('p','In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown, then tap Add. Open Clicker from your Home Screen before adding or importing counters.'))),
- el('h3','Version 1.0.0'),el('p','Saved on this device. Export a backup before clearing website data or removing Clicker.'));
+ el('h3','Version 1.1.0'),el('p','Saved on this device. Export a backup before clearing website data or removing Clicker.'));
 $('#close').onclick=()=>dialog.close();
 $('#add').onclick=add;
 $('#calendar').onclick=()=>calendar();
